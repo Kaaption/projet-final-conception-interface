@@ -1,64 +1,54 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import "./App.css";
 
-type Day = "Samedi" | "Dimanche";
-type Stage = "Atlas" | "Écho" | "Rivage";
-type View = "program" | "selection";
+type Jour = "Samedi" | "Dimanche";
+type Vue = "programme" | "selection";
 
 interface Concert {
   id: string;
-  day: Day;
-  start: string;
-  end: string;
-  stage: Stage;
-  artist: string;
+  jour: Jour;
+  debut: string;
+  fin: string;
+  scene: string;
+  artiste: string;
   style: string;
 }
 
-const DAYS: Day[] = ["Samedi", "Dimanche"];
-const STAGES: Stage[] = ["Atlas", "Écho", "Rivage"];
+const JOURS: Jour[] = ["Samedi", "Dimanche"];
 
 const CONCERTS: Concert[] = [
-  { id: "s1", day: "Samedi", start: "15h00", end: "16h00", stage: "Atlas", artist: "Lune Rouge", style: "Indie" },
-  { id: "s2", day: "Samedi", start: "15h30", end: "16h30", stage: "Écho", artist: "Nébula", style: "Électro" },
-  { id: "s3", day: "Samedi", start: "17h00", end: "18h00", stage: "Rivage", artist: "Milo & June", style: "Folk" },
-  { id: "s4", day: "Samedi", start: "17h30", end: "18h30", stage: "Atlas", artist: "Les Orages", style: "Rock" },
-  { id: "s5", day: "Samedi", start: "19h00", end: "20h00", stage: "Écho", artist: "Kobalt", style: "Techno" },
-  { id: "s6", day: "Samedi", start: "20h00", end: "21h00", stage: "Rivage", artist: "Soleil Noir", style: "Soul" },
-  { id: "d1", day: "Dimanche", start: "15h00", end: "16h00", stage: "Rivage", artist: "Alba", style: "Jazz" },
-  { id: "d2", day: "Dimanche", start: "15h30", end: "16h30", stage: "Atlas", artist: "Velours", style: "Pop" },
-  { id: "d3", day: "Dimanche", start: "17h00", end: "18h00", stage: "Écho", artist: "Phase 7", style: "House" },
-  { id: "d4", day: "Dimanche", start: "17h30", end: "18h30", stage: "Rivage", artist: "Les Dunes", style: "Folk" },
-  { id: "d5", day: "Dimanche", start: "19h00", end: "20h00", stage: "Atlas", artist: "Nuit Blanche", style: "Rock" },
-  { id: "d6", day: "Dimanche", start: "20h00", end: "21h00", stage: "Écho", artist: "Mirage", style: "Électro" },
+  { id: "s1", jour: "Samedi", debut: "15h00", fin: "16h00", scene: "Atlas", artiste: "Lune Rouge", style: "Indie" },
+  { id: "s2", jour: "Samedi", debut: "15h30", fin: "16h30", scene: "Écho", artiste: "Nébula", style: "Électro" },
+  { id: "s3", jour: "Samedi", debut: "17h00", fin: "18h00", scene: "Rivage", artiste: "Milo & June", style: "Folk" },
+  { id: "s4", jour: "Samedi", debut: "17h30", fin: "18h30", scene: "Atlas", artiste: "Les Orages", style: "Rock" },
+  { id: "s5", jour: "Samedi", debut: "19h00", fin: "20h00", scene: "Écho", artiste: "Kobalt", style: "Techno" },
+  { id: "s6", jour: "Samedi", debut: "20h00", fin: "21h00", scene: "Rivage", artiste: "Soleil Noir", style: "Soul" },
+  { id: "d1", jour: "Dimanche", debut: "15h00", fin: "16h00", scene: "Rivage", artiste: "Alba", style: "Jazz" },
+  { id: "d2", jour: "Dimanche", debut: "15h30", fin: "16h30", scene: "Atlas", artiste: "Velours", style: "Pop" },
+  { id: "d3", jour: "Dimanche", debut: "17h00", fin: "18h00", scene: "Écho", artiste: "Phase 7", style: "House" },
+  { id: "d4", jour: "Dimanche", debut: "17h30", fin: "18h30", scene: "Rivage", artiste: "Les Dunes", style: "Folk" },
+  { id: "d5", jour: "Dimanche", debut: "19h00", fin: "20h00", scene: "Atlas", artiste: "Nuit Blanche", style: "Rock" },
+  { id: "d6", jour: "Dimanche", debut: "20h00", fin: "21h00", scene: "Écho", artiste: "Mirage", style: "Électro" },
 ];
 
 function Header({
-  view,
-  onViewChange,
-  count,
+  vue,
+  changerVue,
+  nbSelection,
   children,
 }: {
-  view: View;
-  onViewChange: (v: View) => void;
-  count: number;
-  children?: React.ReactNode;
+  vue: Vue;
+  changerVue: (v: Vue) => void;
+  nbSelection: number;
+  children?: ReactNode;
 }) {
   return (
     <header className="header">
-      <h1 className="header__title">Y-Festival</h1>
+      <h1 className="header__title">Festival de Musique</h1>
       <nav className="header__nav">
-        <button
-          className={view === "program" ? "is-active" : ""}
-          onClick={() => onViewChange("program")}
-        >
-          Programme
-        </button>
-        <button
-          className={view === "selection" ? "is-active" : ""}
-          onClick={() => onViewChange("selection")}
-        >
-          Ma sélection ({count})
+        <button onClick={() => changerVue("programme")}>Programme</button>
+        <button onClick={() => changerVue("selection")}>
+          Ma sélection ({nbSelection})
         </button>
         {children}
       </nav>
@@ -66,154 +56,115 @@ function Header({
   );
 }
 
-function DayTabs({
-  day,
-  onChange,
+function BoutonsJours({
+  jourChoisi,
+  choisirJour,
 }: {
-  day: Day | null;
-  onChange: (d: Day | null) => void;
+  jourChoisi: Jour | null;
+  choisirJour: (j: Jour | null) => void;
 }) {
   return (
-    <div className="day-tabs" role="tablist">
-      {DAYS.map((d) => (
+    <div className="day-tabs">
+      {JOURS.map((j) => (
         <button
-          key={d}
-          role="tab"
-          aria-selected={d === day}
-          className={d === day ? "is-active" : ""}
-          onClick={() => onChange(d === day ? null : d)}
+          key={j}
+          className={j === jourChoisi ? "is-active" : ""}
+          // si on reclique sur le jour déjà choisi, on revient aux 2 jours
+          onClick={() => choisirJour(j === jourChoisi ? null : j)}
         >
-          {d}
+          {j}
         </button>
       ))}
     </div>
   );
 }
 
-function StageLegend() {
-  return (
-    <ul className="stage-legend">
-      {STAGES.map((s) => (
-        <li key={s} className={`stage-legend__item stage--${s}`}>
-          {s}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ConcertCard({
+function BlocConcert({
   concert,
-  isSelected,
-  onToggle,
+  choisi,
+  ajouterOuRetirer,
 }: {
   concert: Concert;
-  isSelected: boolean;
-  onToggle: (id: string) => void;
+  choisi: boolean;
+  ajouterOuRetirer: (id: string) => void;
 }) {
   return (
-    <article
-      className={`concert stage--${concert.stage} ${isSelected ? "is-selected" : ""}`}
-    >
+    <article className={"concert stage--" + concert.scene}>
       <div className="concert__time">
-        {concert.day} | {concert.start} – {concert.end}
+        {concert.jour} | {concert.debut} – {concert.fin}
       </div>
       <div className="concert__info">
-        <h3 className="concert__artist">{concert.artist}</h3>
-        <span className="concert__style">{concert.style}</span>
-        <span className="concert__stage">{concert.stage}</span>
+        <h3 className="concert__artist">{concert.artiste}</h3>
+        <span>{concert.style}</span>
+        <span>{concert.scene}</span>
       </div>
       <button
         className="concert__action"
-        aria-pressed={isSelected}
-        onClick={() => onToggle(concert.id)}
+        onClick={() => ajouterOuRetirer(concert.id)}
       >
-        {isSelected ? "Retirer" : "Ajouter"}
+        {choisi ? "Retirer" : "Ajouter"}
       </button>
     </article>
   );
 }
 
-function Program({
-  concerts,
-  selected,
-  onToggle,
-}: {
-  concerts: Concert[];
-  selected: string[];
-  onToggle: (id: string) => void;
-}) {
-  return (
-    <section className="program">
-      {concerts.map((c) => (
-        <ConcertCard
-          key={c.id}
-          concert={c}
-          isSelected={selected.includes(c.id)}
-          onToggle={onToggle}
-        />
-      ))}
-    </section>
-  );
-}
-
-function MySelection({
-  concerts,
-  onToggle,
-}: {
-  concerts: Concert[];
-  onToggle: (id: string) => void;
-}) {
-  if (concerts.length === 0) {
-    return <p className="empty">Aucun concert sélectionné.</p>;
-  }
-  return (
-    <section className="selection">
-      {concerts.map((c) => (
-        <ConcertCard key={c.id} concert={c} isSelected onToggle={onToggle} />
-      ))}
-    </section>
-  );
-}
-
 export default function App() {
-  const [day, setDay] = useState<Day | null>(null);
-  const [selected, setSelected] = useState<string[]>([]);
-  const [view, setView] = useState<View>("program");
+  const [vue, setVue] = useState<Vue>("programme");
+  const [jourChoisi, setJourChoisi] = useState<Jour | null>(null);
+  const [selection, setSelection] = useState<string[]>([]);
 
-  const toggle = (id: string) =>
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+  function ajouterOuRetirer(id: string) {
+    if (selection.includes(id)) {
+      setSelection(selection.filter((x) => x !== id));
+    } else {
+      setSelection([...selection, id]);
+    }
+  }
 
-  const dayConcerts = day ? CONCERTS.filter((c) => c.day === day) : CONCERTS;
-  const selectedConcerts = CONCERTS.filter((c) => selected.includes(c.id));
+  function changerVue(v: Vue) {
+    setVue(v);
+    if (v === "programme") {
+      setJourChoisi(null);
+    }
+  }
+
+  const concertsDuJour = jourChoisi
+    ? CONCERTS.filter((c) => c.jour === jourChoisi)
+    : CONCERTS;
+  const mesConcerts = CONCERTS.filter((c) => selection.includes(c.id));
 
   return (
     <div className="app">
-    <Header
-      view={view}
-      onViewChange={(v) => {
-        setView(v);
-        if (v === "program") setDay(null);
-      }}
-      count={selected.length}
-    >
-      {view === "program" && <DayTabs day={day} onChange={setDay} />}
-    </Header>
-      <main>
-        {view === "program" ? (
-          <>
-            <Program
-              concerts={dayConcerts}
-              selected={selected}
-              onToggle={toggle}
-            />
-          </>
-        ) : (
-          <MySelection concerts={selectedConcerts} onToggle={toggle} />
+      <Header vue={vue} changerVue={changerVue} nbSelection={selection.length}>
+        {vue === "programme" && (
+          <BoutonsJours jourChoisi={jourChoisi} choisirJour={setJourChoisi} />
         )}
-      </main>
+      </Header>
+
+      {vue === "programme" ? (
+        <section className="program">
+          {concertsDuJour.map((c) => (
+            <BlocConcert
+              key={c.id}
+              concert={c}
+              choisi={selection.includes(c.id)}
+              ajouterOuRetirer={ajouterOuRetirer}
+            />
+          ))}
+        </section>
+      ) : (
+        <section className="selection">
+          {mesConcerts.length === 0 && <p>Aucun concert sélectionné.</p>}
+          {mesConcerts.map((c) => (
+            <BlocConcert
+              key={c.id}
+              concert={c}
+              choisi={true}
+              ajouterOuRetirer={ajouterOuRetirer}
+            />
+          ))}
+        </section>
+      )}
     </div>
   );
 }

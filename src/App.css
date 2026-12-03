@@ -1,12 +1,16 @@
 .header__title {
   text-align: center;
-  font-family: "Playfair Display", serif;
 }
 
 .header__nav {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+.day-tabs {
+  display: flex;
+  gap: 1rem;
 }
 
 .header__nav button {
@@ -15,6 +19,10 @@
   background: white;
   border: 2px solid black;
   border-radius: 6px;
+}
+
+.day-tabs button.is-active {
+  box-shadow: 0 0 0 3px black;
 }
 
 .program,
@@ -46,13 +54,9 @@
   margin: 0;
 }
 
-.day-tabs button.is-active {
-  box-shadow: 0 0 0 2px black;
-}
-
 .concert__action {
+  padding: 0.5rem 1rem;
   background: white;
   border: 2px solid black;
   border-radius: 6px;
-  padding: 0.5rem 1rem;
 }
