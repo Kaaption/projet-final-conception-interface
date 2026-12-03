@@ -1,0 +1,58 @@
+.header__title {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.header__nav button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1.1rem;
+  background: white;
+  border: 2px solid black;
+  border-radius: 6px;
+}
+
+.program,
+.selection {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+.concert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: white;
+  border: 2px solid black;
+  border-radius: 8px;
+}
+
+.concert__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.concert__artist {
+  margin: 0;
+}
+
+.day-tabs button.is-active {
+  box-shadow: 0 0 0 2px black;
+}
+
+.concert__action {
+  background: white;
+  border: 2px solid black;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+}
